@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_BASE_URL = "https://oc-03032d383a394b22b7f89260f7135f8d.ecs.us-east-1.on.aws";
+//const API_BASE_URL = "https://oc-03032d383a394b22b7f89260f7135f8d.ecs.us-east-1.on.aws";
+const API_BASE_URL = "https://5carjrqszgmyvf7pgtsxgy2wqm0jmkzm.lambda-url.us-east-1.on.aws";
 //const API_BASE_URL = "http://localhost:8080";
 const TARGET_SIZE = 224;
 
