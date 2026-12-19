@@ -186,3 +186,26 @@ h1 {
   background-color: #3b82f6;
   border-radius: 999px;
 }
+
+.species-link {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-decoration-color: rgba(147, 197, 253, 0.5);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.species-link:hover,
+.species-link:focus-visible {
+  color: #dbeafe;
+  text-decoration-color: #dbeafe;
+}
+
+.external-icon {
+  display: inline-block;
+  margin-left: 0.25em;
+  font-size: 0.7em;
+  font-style: normal;
+  opacity: 0.8;
+  vertical-align: super;
+}

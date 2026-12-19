@@ -1,7 +1,7 @@
+import { HORG_LINKS } from "./HorgLinks";
 import { useEffect, useState } from "react";
 import "./App.css";
 
-//const API_BASE_URL = "https://oc-03032d383a394b22b7f89260f7135f8d.ecs.us-east-1.on.aws";
 const API_BASE_URL = "https://5carjrqszgmyvf7pgtsxgy2wqm0jmkzm.lambda-url.us-east-1.on.aws";
 //const API_BASE_URL = "http://localhost:8080";
 const TARGET_SIZE = 224;
@@ -12,6 +12,30 @@ function formatSpeciesName(raw) {
     .split(" ")
     .map((word, idx) => (idx === 0 ? word : word.toLowerCase()))
     .join(" ");
+}
+
+function SpeciesLink({ speciesName }) {
+  const displayName = formatSpeciesName(speciesName);
+  const url = HORG_LINKS[speciesName];
+
+  if (!url) {
+    return <em>{displayName}</em>;
+  }
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="species-link"
+      title={`View ${displayName} on HORG`}
+    >
+      <em>{displayName}</em>
+      <span className="external-icon" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  );
 }
 
 function cropAndResizeTo224(file) {
@@ -33,6 +57,8 @@ function cropAndResizeTo224(file) {
       canvas.height = TARGET_SIZE;
 
       const ctx = canvas.getContext("2d");
+      //ctx.imageSmoothingEnabled = true;
+      //ctx.imageSmoothingQuality = "high";
       ctx.drawImage(
         img,
         offsetX,
@@ -175,7 +201,7 @@ export default function App() {
           <div className="top-match">
             <span className="badge">Best Match</span>
             <h2>
-              <em>{formatSpeciesName(result.topClass)}</em>
+              <SpeciesLink speciesName={result.topClass} />
             </h2>
             <p className="confidence">
               {(result.confidence * 100).toFixed(2)}% confidence ({result.inferenceTimeMs} ms)
@@ -188,7 +214,7 @@ export default function App() {
               <li key={c.className}>
                 <div className="candidate-header">
                   <span>
-                    <em>{formatSpeciesName(c.className)}</em>
+                    <SpeciesLink speciesName={c.className} />
                   </span>
                   <span>{(c.probability * 100).toFixed(1)}%</span>
                 </div>
