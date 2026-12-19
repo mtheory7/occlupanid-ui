@@ -4,6 +4,7 @@ import "./App.css";
 
 const API_BASE_URL = "https://5carjrqszgmyvf7pgtsxgy2wqm0jmkzm.lambda-url.us-east-1.on.aws";
 //const API_BASE_URL = "http://localhost:8080";
+const GITHUB_URL = "https://github.com/mtheory7/OcclupanID";
 const TARGET_SIZE = 224;
 
 function formatSpeciesName(raw) {
@@ -229,6 +230,12 @@ export default function App() {
           </ul>
         </section>
       )}
+      <footer className="repo-footer">
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="repo-link">
+          View source on GitHub
+          <span className="external-icon" aria-hidden="true">↗</span>
+        </a>
+      </footer>
     </main>
   );
 }
