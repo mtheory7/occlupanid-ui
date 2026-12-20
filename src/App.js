@@ -2,7 +2,8 @@ import { HORG_LINKS } from "./HorgLinks";
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_BASE_URL = "https://5carjrqszgmyvf7pgtsxgy2wqm0jmkzm.lambda-url.us-east-1.on.aws";
+//const API_BASE_URL = "https://5carjrqszgmyvf7pgtsxgy2wqm0jmkzm.lambda-url.us-east-1.on.aws"; //PRODUCTION URL
+const API_BASE_URL = "https://y4trewwiad5ch24nqbm5m2rmpy0odygp.lambda-url.us-east-1.on.aws"; //TEST URL
 //const API_BASE_URL = "http://localhost:8080";
 const GITHUB_URL = "https://github.com/mtheory7/OcclupanID";
 const TARGET_SIZE = 224;
