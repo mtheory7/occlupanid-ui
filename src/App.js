@@ -6,7 +6,7 @@ import "./App.css";
 const API_BASE_URL = "https://y4trewwiad5ch24nqbm5m2rmpy0odygp.lambda-url.us-east-1.on.aws"; //TEST URL
 //const API_BASE_URL = "http://localhost:8080";
 const GITHUB_URL = "https://github.com/mtheory7/OcclupanID";
-const TARGET_SIZE = 224;
+const TARGET_SIZE = 227;
 
 function formatSpeciesName(raw) {
   return raw
@@ -40,7 +40,7 @@ function SpeciesLink({ speciesName }) {
   );
 }
 
-function cropAndResizeTo224(file) {
+function cropAndResizeTo227(file) {
   return new Promise((resolve, reject) => {
     const objectUrl = URL.createObjectURL(file);
     const img = new Image();
@@ -117,7 +117,7 @@ export default function App() {
     setError(null);
 
     try {
-      const croppedBlob = await cropAndResizeTo224(file);
+      const croppedBlob = await cropAndResizeTo227(file);
       setProcessedBlob(croppedBlob);
       setPreviewUrl(URL.createObjectURL(croppedBlob));
     } catch (err) {
@@ -132,7 +132,7 @@ export default function App() {
 
     try {
       const formData = new FormData();
-      formData.append("image", processedBlob, "occlupanid_224.jpg");
+      formData.append("image", processedBlob, "occlupanid_227.jpg");
 
       const response = await fetch(`${API_BASE_URL}/predict`, {
         method: "POST",
@@ -186,8 +186,8 @@ export default function App() {
           <img
             src={previewUrl}
             alt="Selected occlupanid"
-            width={224}
-            height={224}
+            width={227}
+            height={227}
             className="preview-img"
           />
           <button className="btn primary" onClick={handleClassify} disabled={loading}>

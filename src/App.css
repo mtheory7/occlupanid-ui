@@ -88,7 +88,7 @@ h1 {
   cursor: not-allowed;
 }
 
-/* 224x224 center-cropped preview */
+/* 227x227 center-cropped preview */
 .preview-card {
   display: flex;
   flex-direction: column;
@@ -98,8 +98,8 @@ h1 {
 }
 
 .preview-img {
-  width: 224px;
-  height: 224px;
+  width: 227px;
+  height: 227px;
   object-fit: cover;
   object-position: center;
   display: block;
