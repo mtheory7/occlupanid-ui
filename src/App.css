@@ -187,7 +187,12 @@ h1 {
   border-radius: 999px;
 }
 
-.species-link {
+/* Shared link styling (consistent across visited and unvisited states) */
+.species-link,
+.species-link:visited,
+.footer-toggle-link,
+.repo-link,
+.repo-link:visited {
   color: #93c5fd;
   text-decoration: underline;
   text-decoration-color: rgba(147, 197, 253, 0.5);
@@ -196,7 +201,11 @@ h1 {
 }
 
 .species-link:hover,
-.species-link:focus-visible {
+.species-link:focus-visible,
+.footer-toggle-link:hover,
+.footer-toggle-link:focus-visible,
+.repo-link:hover,
+.repo-link:focus-visible {
   color: #dbeafe;
   text-decoration-color: #dbeafe;
 }
@@ -226,18 +235,7 @@ h1 {
   padding: 0;
   font-family: inherit;
   font-size: 0.85rem;
-  color: #93c5fd;
-  text-decoration: underline;
-  text-decoration-color: rgba(147, 197, 253, 0.5);
-  text-underline-offset: 3px;
   cursor: pointer;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.footer-toggle-link:hover,
-.footer-toggle-link:focus-visible {
-  color: #dbeafe;
-  text-decoration-color: #dbeafe;
 }
 
 .supported-card {
@@ -262,15 +260,5 @@ h1 {
 }
 
 .repo-link {
-  color: #94a3b8;
   font-size: 0.85rem;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.repo-link:hover,
-.repo-link:focus-visible {
-  color: #cbd5e1;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
