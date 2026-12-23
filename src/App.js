@@ -16,6 +16,10 @@ function formatSpeciesName(raw) {
     .join(" ");
 }
 
+const SUPPORTED_SPECIES = Object.keys(HORG_LINKS).sort((a, b) =>
+  formatSpeciesName(a).localeCompare(formatSpeciesName(b))
+);
+
 function SpeciesLink({ speciesName }) {
   const displayName = formatSpeciesName(speciesName);
   const url = HORG_LINKS[speciesName];
@@ -101,6 +105,7 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [showSupported, setShowSupported] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -232,7 +237,36 @@ export default function App() {
         </section>
       )}
       <footer className="repo-footer">
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="repo-link">
+        <button
+          type="button"
+          className="footer-toggle-link"
+          aria-expanded={showSupported}
+          aria-controls="supported-species-list"
+          onClick={() => setShowSupported((prev) => !prev)}
+        >
+          {showSupported
+            ? "Hide supported species"
+            : `View supported species (${SUPPORTED_SPECIES.length})`}
+        </button>
+
+        {showSupported && (
+          <div id="supported-species-list" className="supported-card">
+            <ul className="supported-list">
+              {SUPPORTED_SPECIES.map((species) => (
+                <li key={species}>
+                  <SpeciesLink speciesName={species} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="repo-link"
+        >
           View source on GitHub
           <span className="external-icon" aria-hidden="true">↗</span>
         </a>
